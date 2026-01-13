@@ -16,6 +16,14 @@ pub mod simple_todo {
     use super::*;
 
     pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-        initialize::handler(ctx)
+        instructions::initialize::handler(ctx)
+    }
+
+    pub fn add_task(ctx: Context<AddTask>, title: String) -> Result<()> {
+        instructions::add_task::handler(ctx, title)
+    }
+    
+    pub fn toggle_task(ctx: Context<ToggleTask>, task_id: u32) -> Result<()> {
+        instructions::toggle_task::handler(ctx, task_id)
     }
 }
