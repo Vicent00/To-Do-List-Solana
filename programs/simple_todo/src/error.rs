@@ -7,4 +7,13 @@ pub enum ErrorCode {
     
     #[msg("Task not found")]
     TaskNotFound,
+    
+    #[msg("Task title cannot be empty")]
+    EmptyTitle,
+    
+    #[msg("Task title too long")]
+    TitleTooLong,
+    
+    #[msg("Task count mismatch")]
+    TaskCountMismatch,
 }

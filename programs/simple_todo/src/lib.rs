@@ -26,4 +26,8 @@ pub mod simple_todo {
     pub fn toggle_task(ctx: Context<ToggleTask>, task_id: u32) -> Result<()> {
         instructions::toggle_task::handler(ctx, task_id)
     }
+
+    pub fn delete_task(ctx: Context<DeleteTask>, task_id: u32) -> Result<()> {
+        instructions::delete_task::handler(ctx, task_id)
+    }
 }

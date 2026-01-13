@@ -18,6 +18,16 @@ pub fn handler(ctx: Context<AddTask>, title: String) -> Result<()> {
         ErrorCode::Unauthorized
     );
     
+    require!(
+        !title.is_empty(),
+        ErrorCode::EmptyTitle
+    );
+    
+    require!(
+        title.len() <= 200,
+        ErrorCode::TitleTooLong
+    );
+    
     let new_task = Task {
         id: todo_list.task_count + 1,
         title: title.clone(),

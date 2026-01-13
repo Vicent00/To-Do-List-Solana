@@ -18,6 +18,11 @@ pub fn handler(ctx: Context<ToggleTask>, task_id: u32) -> Result<()> {
         ErrorCode::Unauthorized
     );
     
+    require!(
+        todo_list.task_count == todo_list.tasks.len() as u32,
+        ErrorCode::TaskCountMismatch
+    );
+    
     let task = todo_list.tasks
         .iter_mut()
         .find(|t| t.id == task_id)
